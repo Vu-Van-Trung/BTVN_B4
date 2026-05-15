@@ -1,0 +1,46 @@
+@model TodoList.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Sửa Công Việc";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold">SỬA CÔNG VIỆC</h2>
+    <hr />
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">Mã công việc</label>
+            <div class="col-sm-6">
+                <input asp-for="Id" class="form-control" readonly />
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">Tên công việc</label>
+            <div class="col-sm-6">
+                <input asp-for="TenCongViec" class="form-control" />
+                <span asp-validation-for="TenCongViec" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">Trạng thái hoàn thành</label>
+            <div class="col-sm-6 d-flex align-items-center">
+                <input asp-for="HoanThanh" type="checkbox" class="form-check-input me-2" />
+                <span>Đã hoàn thành</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-9 offset-sm-3">
+                <button type="submit" class="btn btn-warning">Lưu thay đổi</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Huỷ</a>
+            </div>
+        </div>
+    </form>
+</div>

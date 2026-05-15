@@ -1,0 +1,29 @@
+@model TodoList.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Xoá Công Việc";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-danger">XOÁ CÔNG VIỆC</h2>
+    <hr />
+
+    <p class="text-danger">Bạn có chắc chắn muốn xoá công việc này không?</p>
+
+    <dl class="row">
+        <dt class="col-sm-3">Mã công việc</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Tên công việc</dt>
+        <dd class="col-sm-9">@Model.TenCongViec</dd>
+
+        <dt class="col-sm-3">Trạng thái hoàn thành</dt>
+        <dd class="col-sm-9">@(Model.HoanThanh ? "Đã hoàn thành" : "Chưa hoàn thành")</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Xác nhận xoá</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Huỷ</a>
+    </form>
+</div>

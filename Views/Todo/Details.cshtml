@@ -1,0 +1,28 @@
+@model TodoList.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Chi Tiết Công Việc";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold">CHI TIẾT CÔNG VIỆC</h2>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Mã công việc</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Tên công việc</dt>
+        <dd class="col-sm-9">@Model.TenCongViec</dd>
+
+        <dt class="col-sm-3">Trạng thái hoàn thành</dt>
+        <dd class="col-sm-9">
+            @(Model.HoanThanh ? "Đã hoàn thành" : "Chưa hoàn thành")
+        </dd>
+    </dl>
+
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Quay lại danh sách</a>
+    </div>
+</div>
